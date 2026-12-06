@@ -158,6 +158,10 @@ pip install dist/gsplat-*.whl
 
 `python -c "import torch; print(torch.cuda.get_device_capability())"` gives your GPU's number.
 
+### 2.5 Apple Silicon Mac (optional)
+
+The scripts can also run on the GPU of an Apple Silicon Mac, through a launcher (`python mps_run.py part1/train.py ...`) that uses [mpsplat](https://github.com/zacsmms/mpsplat) instead of gsplat. Nothing changes on Colab or CUDA. See [MPS_COMPAT.md](MPS_COMPAT.md) for setup and details.
+
 ## 3. Package contents
 
 The code is the folder `code/`. The data comes in one archive per part (Section 11 describes the formats).

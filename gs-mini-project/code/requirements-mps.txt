@@ -1,0 +1,33 @@
+# Apple Silicon Mac (MPS) environment for running this project locally through mps_run.py (see ../MPS_COMPAT.md).
+# NOT for Colab / CUDA: there use requirements.txt / requirements-colab.txt and the precompiled gsplat wheel, as the course says.
+# Do not install the original gsplat in this environment: mpsplat installs itself as the `gsplat` package.
+#
+#   cd code
+#   uv venv --python 3.12 .venv && source .venv/bin/activate      (or: python3.12 -m venv .venv)
+#   pip install -r requirements-mps.txt
+#   python check_setup_mps.py
+#
+# Tested on: Mac M4 Pro, macOS 27.2, Python 3.12.13 (= Colab runtime 2026.07), torch 2.15.0.
+# torch <= 2.13 on MPS leaks memory on every new tensor length (sort, unique_consecutive, indexing), which ran a 24 GB Mac out
+# of memory after ~1400 Part 1 steps, and lacks matrix_exp. 2.14.1 fixes both, but only 2.15.0 was run end to end.
+# (Colab keeps its own torch 2.11 + CUDA: nothing changes there.)
+torch==2.15.0
+torchvision==0.29.2
+mpsplat @ git+https://github.com/zacsmms/mpsplat.git@5a6bf1b05f67b055135734db10134ae1caabdab1
+jaxtyping==0.3.11
+rich==15.0.0
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+tqdm==4.70.1
+packaging==26.4
+lpips==0.1.4
+plyfile==1.1.5
+imageio==2.38.2
+imageio-ffmpeg==0.8.2
+matplotlib==3.11.2
+opencv-python-headless==5.1.0.95
+transformers==5.24.1
+huggingface-hub==2.5.0
+safetensors==0.8.0
+tokenizers==0.23.3
