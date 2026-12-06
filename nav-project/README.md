@@ -6,7 +6,7 @@ In this mini project you will create a navigation model for a sidewalk delivery 
 
 You are encouraged to come up with your own ideas for this project. To help you, we have included some starter code for fine-tuning ViNT, a foundation navigation model, on the training data, but you are free to do whatever you want.
 
-To get full credit on this project, you need to satisfy one of the following: either improve the success rate on the development benchmark by at least 10 percentage points compared to the model that is your starting point (for example, if it succeeds 25% of the time, yours needs to reach at least 35%), or achieve an overall success rate of at least 75% on the development benchmark. Additionally, the top 20% of models on the held-out testing benchmark will receive some extra credit (you will not be penalized if your model does not perform well on the testing benchmark).
+To get full credit on this project, your model needs to satisfy one of the following on the development benchmark: either a success rate at least 10 percentage points higher than your base model's, or a success rate of at least 75%. Your base model is the pretrained model you build on (for example by fine-tuning it), as it was before any training of your own. For example, if you fine-tune the provided ViNT and the original ViNT succeeds 10% of the time, your model needs to reach at least 20%. A model trained from scratch has no base model, so it needs to reach 75%. Additionally, the top 20% of models on the held-out testing benchmark will receive some extra credit (you will not be penalized if your model does not perform well on the testing benchmark).
 
 You will need to submit your model (as an ONNX file) and a brief report about the experiments you did and your findings.
 
@@ -165,7 +165,7 @@ Open `http://localhost:8080`, choose a scene and a route, and run an episode. Ke
 
 ## 6. Starter Code Guide
 
-You are not required to follow our starter code. It is not optimal and is just intended to be a starting point. If you would like to use it, read the following:
+You are not required to follow our starter code. It is not optimal and is only meant to help you get started. If you would like to use it, read the following:
 
 Data loading, the validation metric and checkpointing are done, however you are welcome to change them. `train.py` is a skeleton. Complete the parts marked TODO: which parameters to train, the optimizer and learning rate schedule, the loss, the training step, etc. Run it unchanged first: it prints the validation error of the original model (0.76 m, the average distance between predicted and true waypoints) and of a baseline that always predicts the average path (0.50 m), and stops at the first TODO. Once completed, it saves `last.pt` after every epoch and `best.pt` for the lowest validation error. You might need to change the learning rate or other hyperparameters.
 
@@ -210,14 +210,14 @@ Submit a zip file named `nav.zip` on Bruin Learn by <b>December 11th</b> contain
 
 | part | points | requirement |
 |---|---|---|
-| Closed-loop score | 60 | A success rate on the development benchmark at least 10 percentage points above your base model's, or at least 75%. Below that, the points are proportional to the improvement over your base model. |
+| Closed-loop score | 60 | A success rate on the development benchmark at least 10 percentage points above your base model's, or at least 75%. Your base model is the pretrained model you built on, before any training of your own; a model trained from scratch has none and needs 75%. Below that, the points are proportional to the improvement over your base model. |
 | Report | 40 | See below. |
 
 <b>Extra credit.</b> The top 20% of submissions on the held-out testing benchmark receive extra credit. A lower held-out score is not penalized.
 
 <b>Report.</b> The report contains:
 
-- Results (success rate, collision rate) for your final model and the other models you tried. (20 points)
+- Results (success rate, collision rate) for your final model, your base model (if you have one) and the other models you tried. (20 points)
 - Three or more experiments, each changing one factor (for example which weights are trained, the learning rate, the number of goal steps, or the loss), with scores and an explanation of the behavior. (10 points)
 - A failure analysis of the episodes your best model still fails, based on the videos (`--save_video`): what goes wrong (for example cutting a corner, drifting off the sidewalk, or stopping) and what the model appears to be missing. Include two or three screenshots from the videos. (10 points)
 
